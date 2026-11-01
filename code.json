@@ -17,7 +17,7 @@
     "exemptionText": ""
   },
   "organization": "General Services Administration",
-  "repositoryURL": "https://github.com/GSA-SHARE-IT/index-generator-website",
+  "repositoryURL": "https://github.com/GSA-SHARE-IT/codejson-index",
   "repositoryHost": "github.com/GSA-SHARE-IT",
   "repositoryVisibility": "public",
   "homepageURL": "https://gsa-share-it.github.io/index-generator-website/",
@@ -25,7 +25,7 @@
   "disclaimerURL": "",
   "disclaimerText": "",
   "vcs": "git",
-  "laborHours": 3665,
+  "laborHours": 3555,
   "reuseFrequency": {
     "forks": 0,
     "clones": 0
@@ -54,12 +54,17 @@
       "isGovernmentRepo": true
     }
   ],
-  "reusedCode": [],
+  "reusedCode": [
+    {
+      "name": "DSACMS/index-generator-website",
+      "URL": "https://github.com/DSACMS/index-generator-website"
+    }
+  ],
   "partners": [],
   "date": {
-    "created": "2025-04-08T15:45:13Z",
-    "lastModified": "2025-11-07T19:11:53Z",
-    "metadataLastUpdated": "2025-12-01T01:21:42.398Z"
+    "created": "2026-10-08T17:59:14Z",
+    "lastModified": "2026-10-15T20:35:36Z",
+    "metadataLastUpdated": "2026-11-01T00:15:20.122Z"
   },
   "tags": [
     "gsa-share-it",
