@@ -438,7 +438,7 @@ button.btn {
     }
 }
 
-.version-select {
+.form-select {
     width: 100%;
     padding: 12px;
     border: 1px solid var(--gray);
@@ -449,7 +449,7 @@ button.btn {
     appearance: auto;
 }
 
-.version-select:focus {
+.form-select:focus {
     border-color: var(--bright-blue);
     outline: none;
     box-shadow: 0 0 0 3px rgba(0, 154, 208, 0.2);

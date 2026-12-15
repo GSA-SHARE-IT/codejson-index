@@ -69,10 +69,75 @@
                         <form id="index-generator-form" novalidate>
                             <p class="form-hint">Fields marked with <span class="required-marker" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
                             <div class="form-group">
-                                <label for="agency-name">Agency Name <span class="required-marker" aria-hidden="true">*</span> <span class="tooltip" tabindex="0" role="img" aria-label="The name of the agency that you are reporting to --- e.g. GSA / HHS / DHS"
-                                        data-text="The name of the agency that you are reporting to --- e.g. GSA / HHS / DHS"><strong aria-hidden="true">ⓘ</strong></span>
+                                <label for="agency-name">Agency <span class="required-marker" aria-hidden="true">*</span> <span class="tooltip" tabindex="0" role="img" aria-label="The acronym of the agency you are reporting for (e.g. GSA, HHS, DHS)"
+                                        data-text="The acronym of the agency you are reporting for (e.g. GSA, HHS, DHS)"><strong aria-hidden="true">ⓘ</strong></span>
                                 </label>
-                                <input type="text" id="agency-name" name="agency-name" aria-required="true">
+                                <select id="agency-name" name="agency-name" class="form-select" aria-required="true">
+                                    <option value="">Select an agency</option>
+                                    <option value="BLS">BLS</option>
+                                    <option value="CFPB">CFPB</option>
+                                    <option value="CFTC">CFTC</option>
+                                    <option value="CPSC">CPSC</option>
+                                    <option value="DFC">DFC</option>
+                                    <option value="DHS">DHS</option>
+                                    <option value="DOC">DOC</option>
+                                    <option value="DOD">DOD</option>
+                                    <option value="DOE">DOE</option>
+                                    <option value="DOI">DOI</option>
+                                    <option value="DOJ">DOJ</option>
+                                    <option value="DOL">DOL</option>
+                                    <option value="DOS">DOS</option>
+                                    <option value="DOT">DOT</option>
+                                    <option value="EAC">EAC</option>
+                                    <option value="ED">ED</option>
+                                    <option value="EEOC">EEOC</option>
+                                    <option value="EPA">EPA</option>
+                                    <option value="EXIM">EXIM</option>
+                                    <option value="FCC">FCC</option>
+                                    <option value="FDIC">FDIC</option>
+                                    <option value="FEC">FEC</option>
+                                    <option value="FERC">FERC</option>
+                                    <option value="FGDC">FGDC</option>
+                                    <option value="FHFA">FHFA</option>
+                                    <option value="FLC">FLC</option>
+                                    <option value="FMC">FMC</option>
+                                    <option value="FRB">FRB</option>
+                                    <option value="FRTIB">FRTIB</option>
+                                    <option value="FTC">FTC</option>
+                                    <option value="GSA">GSA</option>
+                                    <option value="HHS">HHS</option>
+                                    <option value="HUD">HUD</option>
+                                    <option value="IAF">IAF</option>
+                                    <option value="IBWC">IBWC</option>
+                                    <option value="IMLS">IMLS</option>
+                                    <option value="LOC">LOC</option>
+                                    <option value="MCC">MCC</option>
+                                    <option value="MSPB">MSPB</option>
+                                    <option value="NARA">NARA</option>
+                                    <option value="NASA">NASA</option>
+                                    <option value="NCUA">NCUA</option>
+                                    <option value="NEA">NEA</option>
+                                    <option value="NEH">NEH</option>
+                                    <option value="NIST">NIST</option>
+                                    <option value="NRC">NRC</option>
+                                    <option value="NSF">NSF</option>
+                                    <option value="NTIA">NTIA</option>
+                                    <option value="NTSB">NTSB</option>
+                                    <option value="OGE">OGE</option>
+                                    <option value="OMB">OMB</option>
+                                    <option value="OPM">OPM</option>
+                                    <option value="PBGC">PBGC</option>
+                                    <option value="RRB">RRB</option>
+                                    <option value="SBA">SBA</option>
+                                    <option value="SEC">SEC</option>
+                                    <option value="SSA">SSA</option>
+                                    <option value="TREASURY">TREASURY</option>
+                                    <option value="TVA">TVA</option>
+                                    <option value="USAID">USAID</option>
+                                    <option value="USDA">USDA</option>
+                                    <option value="USITC">USITC</option>
+                                    <option value="VA">VA</option>
+                                </select>
                             </div>
 
                             <div class="form-group">
@@ -85,18 +150,6 @@
                                         <input type="hidden" id="github-orgs" name="github-orgs">
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="version">Version <span class="required-marker" aria-hidden="true">*</span> <span class="tooltip" tabindex="0" role="img" aria-label="Version number of your index file"
-                                        data-text="Version number of your index file"><strong aria-hidden="true">ⓘ</strong></span></label>
-                                <select id="version" name="version" class="version-select" aria-required="true">
-                                    <option value="">Select a version</option>
-                                    <option value="1.0.0">1.0.0</option>
-                                    <option value="1.0.1">1.0.1</option>
-                                    <option value="2.0.0">2.0.0</option>
-                                    <option value="2.0.1">2.0.1</option>
-                                </select>
                             </div>
 
                             <div class="form-group">

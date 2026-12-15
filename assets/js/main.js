@@ -1,3 +1,7 @@
+// Version of the agency index schema the generated file follows:
+// https://github.com/GSA-SHARE-IT/codejson-schemas/blob/main/schemas/agency-index/schema-1.0.0.json
+const INDEX_SCHEMA_VERSION = "1.0.0"
+
 document.addEventListener('DOMContentLoaded', initializePage);
 
 function initializePage() {
@@ -329,7 +333,6 @@ async function generateIndexJSON() {
     const agencyInput = document.getElementById('agency-name')
     const orgInput = document.getElementById('github-orgs')
     const orgTextInput = document.getElementById('github-orgs-input')
-    const versionInput = document.getElementById('version')
     const tokenInput = document.getElementById('github-token')
     const resultsSection = document.getElementById('results-section')
     const resultsContent = resultsSection.querySelector('.results-content')
@@ -339,11 +342,8 @@ async function generateIndexJSON() {
     }
 
     let index = {
-        "version": "",
+        "version": INDEX_SCHEMA_VERSION,
         "agency": "",
-        "measurementType": {
-            "method": "projects"
-        },
         "releases": []
     }
 
@@ -394,8 +394,8 @@ async function generateIndexJSON() {
             }
         }
 
-        if (!agencyInput.value.trim() || !orgInput.value || !versionInput.value) {
-            showGeneralError("Please fill in all required fields: Agency Name, GitHub Organizations, and Version.")
+        if (!agencyInput.value || !orgInput.value) {
+            showGeneralError("Please fill in all required fields: Agency and GitHub Organizations.")
             setLoading(false)
             return
         }
@@ -448,8 +448,7 @@ async function generateIndexJSON() {
             }
 
             if (repos && files) {
-                index["agency"] = agencyInput.value.trim()
-                index["version"] = versionInput.value
+                index["agency"] = agencyInput.value
                 index['releases'] = files
 
                 try {

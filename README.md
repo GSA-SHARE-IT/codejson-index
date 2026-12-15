@@ -55,7 +55,7 @@ A list of core team members responsible for the code and documentation in this r
 
 ## How It Works
 
-1. The user enters their agency name, GitHub organizations to scan, version number, and optionally a GitHub token
+1. The user selects their agency, enters the GitHub organizations to scan, and optionally a GitHub token
 2. The application connects to GitHub using the provided token (if any)
 3. It scans each specified GitHub organization for repositories
 4. It checks each repository for a code.json file
@@ -146,7 +146,7 @@ If you have ideas for how we can improve or add to our capacity building efforts
 ## Glossary
 
 - **code.json** - A metadata file placed at the root of a repository that describes a federal software project (name, description, license, contact, and more). See [gov-codejson](https://github.com/GSA-SHARE-IT/gov-codejson) for the schema.
-- **Index file (`index.json`)** - A single file that combines the code.json files from all of an agency's repositories. This is what this tool generates.
+- **Index file (`index.json`)** - A single file that combines the code.json files from all of an agency's repositories. This is what this tool generates. It follows the [agency index schema 1.0.0](https://github.com/GSA-SHARE-IT/codejson-schemas/blob/main/schemas/agency-index/schema-1.0.0.json).
 - **SHARE IT Act** - The Source code Harmonization And Reuse in Information Technology Act, which requires federal agencies to inventory and share their custom-developed code.
 - **GitHub token / PAT** - A personal access token used to authenticate requests to the GitHub API and raise its rate limit. See [Using a GitHub Token](#using-a-github-token).
 - **OSPO** - Open Source Program Office.
