@@ -438,21 +438,84 @@ button.btn {
     }
 }
 
-.form-select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--gray);
-    border-radius: 4px;
-    font-size: 16px;
-    transition: border-color 0.3s;
-    background-color: var(--white);
-    appearance: auto;
+/* Agency combobox */
+.combobox {
+    position: relative;
 }
 
-.form-select:focus {
-    border-color: var(--bright-blue);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 154, 208, 0.2);
+.form-group .combobox input[type="text"] {
+    padding-right: 48px;
+}
+
+.combobox-toggle {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: 44px;
+    border: none;
+    border-left: 1px solid var(--gray);
+    border-radius: 0 3px 3px 0;
+    background-color: var(--gray-light);
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.combobox-toggle:hover {
+    background-color: var(--gray);
+}
+
+.combobox-toggle[aria-expanded="true"] span {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+
+.combobox-listbox {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background-color: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.combobox-listbox[hidden] {
+    display: none;
+}
+
+.combobox-option,
+.combobox-empty {
+    padding: 8px 12px;
+    font-size: 16px;
+}
+
+.combobox-option {
+    cursor: pointer;
+}
+
+.combobox-option:hover,
+.combobox-option[aria-selected="true"] {
+    background-color: var(--light-blue);
+    color: var(--dark-blue);
+}
+
+.combobox-option[aria-selected="true"] {
+    font-weight: 600;
+}
+
+.combobox-empty {
+    color: var(--gray-dark);
+    font-style: italic;
 }
 
 /* Progress Bar Styles */
@@ -1005,5 +1068,10 @@ button.btn {
     .btn,
     .content-container {
         border: 1px solid CanvasText;
+    }
+
+    .combobox-option[aria-selected="true"] {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
     }
 }

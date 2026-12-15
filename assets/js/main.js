@@ -2,13 +2,189 @@
 // https://github.com/GSA-SHARE-IT/codejson-schemas/blob/main/schemas/agency-index/schema-1.0.0.json
 const INDEX_SCHEMA_VERSION = "1.0.0"
 
+// The schema's allowed values for "agency", in the schema's order
+const AGENCIES = [
+    "BLS", "CFPB", "CFTC", "CPSC", "DFC", "DHS", "DOC", "DOD", "DOE", "DOI",
+    "DOJ", "DOL", "DOS", "DOT", "EAC", "ED", "EEOC", "EPA", "EXIM", "FCC",
+    "FDIC", "FEC", "FERC", "FGDC", "FHFA", "FLC", "FMC", "FRB", "FRTIB", "FTC",
+    "GSA", "HHS", "HUD", "IAF", "IBWC", "IMLS", "LOC", "MCC", "MSPB", "NARA",
+    "NASA", "NCUA", "NEA", "NEH", "NIST", "NRC", "NSF", "NTIA", "NTSB", "OGE",
+    "OMB", "OPM", "PBGC", "RRB", "SBA", "SEC", "SSA", "TREASURY", "TVA", "USAID",
+    "USDA", "USITC", "VA"
+]
+
 document.addEventListener('DOMContentLoaded', initializePage);
 
 function initializePage() {
     initializeMobileMenu()
     initializeTokenToggle()
     initializeChipsInput()
+    initializeAgencyCombobox()
     generateIndexJSON()
+}
+
+// Returns the schema's spelling of a typed agency, or '' if it isn't one of the allowed values
+function normalizeAgency(value) {
+    const upper = value.trim().toUpperCase()
+    return AGENCIES.includes(upper) ? upper : ''
+}
+
+// Agencies matching the query: those starting with it first, then those containing it
+function filterAgencies(query) {
+    const q = query.trim().toUpperCase()
+    if (!q) return AGENCIES.slice()
+    const startsWith = AGENCIES.filter(agency => agency.startsWith(q))
+    const contains = AGENCIES.filter(agency => !agency.startsWith(q) && agency.includes(q))
+    return [...startsWith, ...contains]
+}
+
+// Editable combobox with list autocomplete, following the WAI-ARIA APG combobox pattern
+function initializeAgencyCombobox() {
+    const input = document.getElementById('agency-name')
+    const toggle = document.getElementById('agency-toggle')
+    const listbox = document.getElementById('agency-listbox')
+
+    if (!input || !toggle || !listbox) return
+
+    let matches = []
+    let activeIndex = -1
+
+    function isOpen() {
+        return !listbox.hidden
+    }
+
+    function render() {
+        listbox.replaceChildren()
+
+        if (matches.length === 0) {
+            const empty = document.createElement('li')
+            empty.className = 'combobox-empty'
+            empty.setAttribute('role', 'option')
+            empty.setAttribute('aria-disabled', 'true')
+            empty.textContent = 'No matching agencies'
+            listbox.appendChild(empty)
+            return
+        }
+
+        matches.forEach(agency => {
+            const option = document.createElement('li')
+            option.id = `agency-option-${agency}`
+            option.className = 'combobox-option'
+            option.setAttribute('role', 'option')
+            option.setAttribute('aria-selected', 'false')
+            option.textContent = agency
+            listbox.appendChild(option)
+        })
+    }
+
+    function setActive(index) {
+        activeIndex = index
+        const options = listbox.querySelectorAll('.combobox-option')
+        options.forEach((option, i) => option.setAttribute('aria-selected', i === index))
+
+        if (index >= 0 && options[index]) {
+            input.setAttribute('aria-activedescendant', options[index].id)
+            options[index].scrollIntoView({ block: 'nearest' })
+        } else {
+            input.removeAttribute('aria-activedescendant')
+        }
+    }
+
+    function setExpanded(expanded) {
+        listbox.hidden = !expanded
+        input.setAttribute('aria-expanded', expanded)
+        toggle.setAttribute('aria-expanded', expanded)
+    }
+
+    // Shows the options matching query and highlights the one at activeAt
+    function open(query, activeAt) {
+        matches = filterAgencies(query)
+        render()
+        setExpanded(true)
+        setActive(activeAt < matches.length ? activeAt : -1)
+    }
+
+    function close() {
+        setActive(-1)
+        setExpanded(false)
+    }
+
+    function select(agency) {
+        input.value = agency
+        close()
+    }
+
+    input.addEventListener('input', function () {
+        // highlight the first match so Enter picks it, e.g. "H" then Enter gives HHS
+        open(this.value, this.value.trim() ? 0 : -1)
+    })
+
+    input.addEventListener('keydown', function (e) {
+        switch (e.key) {
+            case 'ArrowDown':
+                e.preventDefault()
+                if (!isOpen()) {
+                    const current = filterAgencies(this.value).indexOf(normalizeAgency(this.value))
+                    open(this.value, e.altKey ? -1 : Math.max(current, 0))
+                } else if (matches.length > 0) {
+                    setActive(Math.min(activeIndex + 1, matches.length - 1))
+                }
+                break
+            case 'ArrowUp':
+                e.preventDefault()
+                if (!isOpen()) {
+                    open(this.value, filterAgencies(this.value).length - 1)
+                } else if (matches.length > 0) {
+                    setActive(Math.max(activeIndex - 1, 0))
+                }
+                break
+            case 'Enter':
+                if (isOpen()) {
+                    e.preventDefault()
+                    if (activeIndex >= 0) {
+                        select(matches[activeIndex])
+                    } else {
+                        close()
+                    }
+                }
+                break
+            case 'Escape':
+                if (isOpen()) {
+                    e.preventDefault()
+                    close()
+                } else if (this.value) {
+                    e.preventDefault()
+                    this.value = ''
+                }
+                break
+        }
+    })
+
+    input.addEventListener('blur', function () {
+        close()
+        // accept a correctly typed acronym in any case, e.g. "hhs" becomes "HHS"
+        const agency = normalizeAgency(this.value)
+        if (agency) this.value = agency
+    })
+
+    // keep focus in the input while clicking the list or toggle, so blur doesn't close the list first
+    listbox.addEventListener('mousedown', e => e.preventDefault())
+    toggle.addEventListener('mousedown', e => e.preventDefault())
+
+    listbox.addEventListener('click', function (e) {
+        const option = e.target.closest('.combobox-option')
+        if (option) select(option.textContent)
+    })
+
+    toggle.addEventListener('click', function () {
+        if (isOpen()) {
+            close()
+        } else {
+            // show the full list, with the current agency highlighted
+            open('', AGENCIES.indexOf(normalizeAgency(input.value)))
+        }
+        input.focus()
+    })
 }
 
 function initializeMobileMenu() {
@@ -394,8 +570,15 @@ async function generateIndexJSON() {
             }
         }
 
-        if (!agencyInput.value || !orgInput.value) {
+        if (!agencyInput.value.trim() || !orgInput.value) {
             showGeneralError("Please fill in all required fields: Agency and GitHub Organizations.")
+            setLoading(false)
+            return
+        }
+
+        const agency = normalizeAgency(agencyInput.value)
+        if (!agency) {
+            showGeneralError(`"${agencyInput.value.trim()}" is not a recognized agency. Please choose one from the Agency list.`)
             setLoading(false)
             return
         }
@@ -448,7 +631,7 @@ async function generateIndexJSON() {
             }
 
             if (repos && files) {
-                index["agency"] = agencyInput.value
+                index["agency"] = agency
                 index['releases'] = files
 
                 try {
