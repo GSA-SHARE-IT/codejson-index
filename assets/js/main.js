@@ -1,17 +1,29 @@
-// Version of the agency index schema the generated file follows:
-// https://github.com/GSA-SHARE-IT/codejson-schemas/blob/main/schemas/agency-index/schema-1.0.0.json
+// Version of the agency index schema the generated file follows. Bumping it also changes
+// where the agency list is read from, so the two can't drift apart.
 const INDEX_SCHEMA_VERSION = "1.0.0"
+const INDEX_SCHEMA_URL = `https://gsa-share-it.github.io/codejson-schemas/schemas/agency-index/schema-${INDEX_SCHEMA_VERSION}.json`
 
-// The schema's allowed values for "agency", in the schema's order
-const AGENCIES = [
-    "BLS", "CFPB", "CFTC", "CPSC", "DFC", "DHS", "DOC", "DOD", "DOE", "DOI",
-    "DOJ", "DOL", "DOS", "DOT", "EAC", "ED", "EEOC", "EPA", "EXIM", "FCC",
-    "FDIC", "FEC", "FERC", "FGDC", "FHFA", "FLC", "FMC", "FRB", "FRTIB", "FTC",
-    "GSA", "HHS", "HUD", "IAF", "IBWC", "IMLS", "LOC", "MCC", "MSPB", "NARA",
-    "NASA", "NCUA", "NEA", "NEH", "NIST", "NRC", "NSF", "NTIA", "NTSB", "OGE",
-    "OMB", "OPM", "PBGC", "RRB", "SBA", "SEC", "SSA", "TREASURY", "TVA", "USAID",
-    "USDA", "USITC", "VA"
-]
+// The schema's allowed values for "agency", in the schema's order. Empty until loadAgencies() finishes.
+let agencies = []
+let agenciesStatus = 'loading' // 'loading' | 'ready' | 'error'
+
+// Started right away so the list is usually in by the time anyone opens the combobox
+const agenciesLoaded = loadAgencies()
+
+async function loadAgencies() {
+    try {
+        const response = await fetch(INDEX_SCHEMA_URL)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const schema = await response.json()
+        const list = schema?.properties?.agency?.enum
+        if (!Array.isArray(list) || list.length === 0) throw new Error('schema has no agency enum')
+        agencies = list
+        agenciesStatus = 'ready'
+    } catch (error) {
+        console.error(`Could not load the agency list from ${INDEX_SCHEMA_URL}:`, error)
+        agenciesStatus = 'error'
+    }
+}
 
 document.addEventListener('DOMContentLoaded', initializePage);
 
@@ -26,15 +38,15 @@ function initializePage() {
 // Returns the schema's spelling of a typed agency, or '' if it isn't one of the allowed values
 function normalizeAgency(value) {
     const upper = value.trim().toUpperCase()
-    return AGENCIES.includes(upper) ? upper : ''
+    return agencies.includes(upper) ? upper : ''
 }
 
 // Agencies matching the query: those starting with it first, then those containing it
 function filterAgencies(query) {
     const q = query.trim().toUpperCase()
-    if (!q) return AGENCIES.slice()
-    const startsWith = AGENCIES.filter(agency => agency.startsWith(q))
-    const contains = AGENCIES.filter(agency => !agency.startsWith(q) && agency.includes(q))
+    if (!q) return agencies.slice()
+    const startsWith = agencies.filter(agency => agency.startsWith(q))
+    const contains = agencies.filter(agency => !agency.startsWith(q) && agency.includes(q))
     return [...startsWith, ...contains]
 }
 
@@ -61,7 +73,10 @@ function initializeAgencyCombobox() {
             empty.className = 'combobox-empty'
             empty.setAttribute('role', 'option')
             empty.setAttribute('aria-disabled', 'true')
-            empty.textContent = 'No matching agencies'
+            empty.textContent = {
+                loading: 'Loading agencies…',
+                error: "Couldn't load the agency list. Reload the page to try again.",
+            }[agenciesStatus] || 'No matching agencies'
             listbox.appendChild(empty)
             return
         }
@@ -181,9 +196,14 @@ function initializeAgencyCombobox() {
             close()
         } else {
             // show the full list, with the current agency highlighted
-            open('', AGENCIES.indexOf(normalizeAgency(input.value)))
+            open('', agencies.indexOf(normalizeAgency(input.value)))
         }
         input.focus()
+    })
+
+    // if the list was opened while the schema was still loading, fill it in now
+    agenciesLoaded.then(() => {
+        if (isOpen()) open(input.value, input.value.trim() ? 0 : -1)
     })
 }
 
@@ -572,6 +592,13 @@ async function generateIndexJSON() {
 
         if (!agencyInput.value.trim() || !orgInput.value) {
             showGeneralError("Please fill in all required fields: Agency and GitHub Organizations.")
+            setLoading(false)
+            return
+        }
+
+        await agenciesLoaded
+        if (agenciesStatus === 'error') {
+            showGeneralError("Couldn't load the list of agencies from the schema, so the agency can't be checked. Reload the page to try again.")
             setLoading(false)
             return
         }

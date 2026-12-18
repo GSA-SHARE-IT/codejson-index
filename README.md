@@ -62,7 +62,7 @@ A list of core team members responsible for the code and documentation in this r
 5. It combines all found code.json files into a single indexed file
 6. It provides the combined file for download
 
-Everything runs in your browser. The only requests made are to the GitHub API (`api.github.com`).
+Everything runs in your browser. The only requests made are to the GitHub API (`api.github.com`) and, on page load, to the published [agency index schema](https://gsa-share-it.github.io/codejson-schemas/schemas/agency-index/schema-1.0.0.json), which supplies the list of agencies.
 
 ## Using a GitHub Token
 
