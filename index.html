@@ -69,10 +69,20 @@
                         <form id="index-generator-form" novalidate>
                             <p class="form-hint">Fields marked with <span class="required-marker" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
                             <div class="form-group">
-                                <label for="agency-name">Agency Name <span class="required-marker" aria-hidden="true">*</span> <span class="tooltip" tabindex="0" role="img" aria-label="The name of the agency that you are reporting to --- e.g. GSA / HHS / DHS"
-                                        data-text="The name of the agency that you are reporting to --- e.g. GSA / HHS / DHS"><strong aria-hidden="true">ⓘ</strong></span>
+                                <label for="agency-name">Agency <span class="required-marker" aria-hidden="true">*</span> <span class="tooltip" tabindex="0" role="img" aria-label="The acronym of the agency you are reporting for (e.g. GSA, HHS, DHS). Type to filter the list or open it with the arrow."
+                                        data-text="The acronym of the agency you are reporting for (e.g. GSA, HHS, DHS). Type to filter the list or open it with the arrow."><strong aria-hidden="true">ⓘ</strong></span>
                                 </label>
-                                <input type="text" id="agency-name" name="agency-name" aria-required="true">
+                                <div class="combobox">
+                                    <input type="text" id="agency-name" name="agency-name" role="combobox"
+                                        aria-autocomplete="list" aria-expanded="false" aria-controls="agency-listbox"
+                                        aria-required="true" autocomplete="off" spellcheck="false"
+                                        placeholder="Type or select an agency">
+                                    <button type="button" id="agency-toggle" class="combobox-toggle" tabindex="-1"
+                                        aria-label="Show all agencies" aria-controls="agency-listbox" aria-expanded="false">
+                                        <span aria-hidden="true">▾</span>
+                                    </button>
+                                    <ul id="agency-listbox" class="combobox-listbox" role="listbox" aria-label="Agencies" hidden></ul>
+                                </div>
                             </div>
 
                             <div class="form-group">
@@ -85,18 +95,6 @@
                                         <input type="hidden" id="github-orgs" name="github-orgs">
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="version">Version <span class="required-marker" aria-hidden="true">*</span> <span class="tooltip" tabindex="0" role="img" aria-label="Version number of your index file"
-                                        data-text="Version number of your index file"><strong aria-hidden="true">ⓘ</strong></span></label>
-                                <select id="version" name="version" class="version-select" aria-required="true">
-                                    <option value="">Select a version</option>
-                                    <option value="1.0.0">1.0.0</option>
-                                    <option value="1.0.1">1.0.1</option>
-                                    <option value="2.0.0">2.0.0</option>
-                                    <option value="2.0.1">2.0.1</option>
-                                </select>
                             </div>
 
                             <div class="form-group">
